@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoGestão | Estoque de Veículos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand-mark">AG</div>
+  <div><h1>AutoGestão</h1><p>Gestão de estoque de veículos</p></div>
+  <span class="connection" id="connection">Verificando conexão...</span>
+</header>
+
+<main>
+  <section class="intro">
+    <div><p class="eyebrow">PAINEL ADMINISTRATIVO</p><h2>Controle seu estoque</h2><p>Cadastre marcas, modelos e veículos. Consulte e atualize seu inventário.</p></div>
+  </section>
+
+  <section class="grid">
+    <article class="panel">
+      <h3>1. Cadastrar marca</h3>
+      <form id="brandForm"><label>Nome da marca<input id="brandName" placeholder="Ex.: Toyota" required></label><button type="submit">Salvar marca</button></form>
+      <ul id="brandList" class="simple-list"></ul>
+    </article>
+    <article class="panel">
+      <h3>2. Cadastrar modelo</h3>
+      <form id="modelForm">
+        <label>Nome do modelo<input id="modelName" placeholder="Ex.: Corolla" required></label>
+        <label>Marca<select id="modelBrand" required><option value="">Selecione</option></select></label>
+        <button type="submit">Salvar modelo</button>
+      </form>
+      <ul id="modelList" class="simple-list"></ul>
+    </article>
+  </section>
+
+  <section class="panel vehicle-panel">
+    <div class="section-heading"><div><p class="eyebrow">INVENTÁRIO</p><h3 id="vehicleFormTitle">Cadastrar veículo</h3></div><span class="counter" id="vehicleCount">0 veículos</span></div>
+    <form id="vehicleForm" class="vehicle-form">
+      <label>Modelo<select id="vehicleModel" required><option value="">Selecione um modelo</option></select></label>
+      <label>Ano de fabricação<input id="year" type="number" min="1950" max="2100" placeholder="2022" required></label>
+      <label>Cor<input id="color" placeholder="Prata" required></label>
+      <label>Preço (R$)<input id="price" type="number" min="0.01" step="0.01" placeholder="85000.00" required></label>
+      <label>Quilometragem<input id="mileage" type="number" min="0" placeholder="45000" required></label>
+      <label>Status<select id="status" required><option value="DISPONIVEL">Disponível</option><option value="VENDIDO">Vendido</option><option value="DESCONTINUADO">Descontinuado</option></select></label>
+      <div class="form-actions"><button type="submit" id="saveVehicle">Cadastrar veículo</button><button type="button" class="secondary hidden" id="cancelEdit">Cancelar edição</button></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">PESQUISA</p><h3>Consultar estoque</h3></div><button class="secondary" id="clearFilters" type="button">Limpar filtros</button></div>
+    <div class="filters">
+      <label>Marca<select id="filterBrand"><option value="">Todas</option></select></label>
+      <label>Modelo<select id="filterModel"><option value="">Todos</option></select></label>
+      <label>Ano<input id="filterYear" type="number" placeholder="Ex.: 2022"></label>
+      <label>Preço mínimo<input id="filterMin" type="number" min="0" step="0.01" placeholder="0"></label>
+      <label>Preço máximo<input id="filterMax" type="number" min="0" step="0.01" placeholder="Sem limite"></label>
+      <label>Status<select id="filterStatus"><option value="">Todos</option><option value="DISPONIVEL">Disponível</option><option value="VENDIDO">Vendido</option><option value="DESCONTINUADO">Descontinuado</option></select></label>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Veículo</th><th>Ano</th><th>Cor</th><th>Preço</th><th>KM</th><th>Status</th><th>Ações</th></tr></thead><tbody id="vehicleRows"><tr><td colspan="7" class="empty">Carregando...</td></tr></tbody></table></div>
+  </section>
+  <p id="message" class="message" role="status"></p>
+</main>
+<footer>AutoGestão · Projeto acadêmico de Programação Orientada a Objetos</footer>
+<script src="script.js"></script>
+</body>
+</html>
