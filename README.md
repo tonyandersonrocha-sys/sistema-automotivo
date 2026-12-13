@@ -152,10 +152,10 @@ http://localhost:8080
 O sistema conta com uma interface administrativa para gerenciamento do estoque, permitindo visualizar os veículos cadastrados e acompanhar suas informações.
 
 Vídeo de apresentação do projeto:
-[Link do YouTube — inserir posteriormente]
+https://youtu.be/h2JQUIBfWPg
 
 Apresentação profissional e portfólio:
-[Link do LinkedIn — inserir posteriormente]
+https://www.linkedin.com/feed/update/urn:li:activity:7537709181219446784/
 
 🤝 Agradecimentos
 
